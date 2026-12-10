@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nöbetçi — Oturum aç</title>
+  <meta name="theme-color" content="#EDF1F8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
+  <script src="/static/js/theme-init.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/pwa/favicon-32.png">
+  <link rel="apple-touch-icon" href="/static/pwa/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/css/tokens.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/glass.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/shell.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/login.css?v={{ v }}">
+</head>
+<body>
+  <main class="lg">
+    <button class="ibtn lg-theme" id="theme-toggle" type="button" aria-label="Koyu temaya geç" data-tip="Koyu temaya geç" data-tip-pos="below"></button>
+
+    <section class="lg-art" aria-hidden="true">
+      <span class="brand"><img class="brand-mark" src="/static/pwa/icon-192.png" alt=""><span>Nöbet<b>çi</b></span></span>
+      <div class="lg-hero">
+        <p class="brand-wordmark">NÖBETÇİ</p>
+        <p class="eyebrow">Yapay Zekâ Destekli Akıllı Güvenlik Sistemi</p>
+        <h1>Gözünüz<br>her zaman <span>açık.</span></h1>
+        <p class="lg-lead">Kamera akışı, fotoğraf ve videolar yalnızca bu bilgisayarda işlenir ve saklanır. Erişim, oturum açmış yöneticiyle sınırlıdır.</p>
+        <div class="lg-trust"><span class="pill"><i class="sdot" data-tone="ok"></i><b>Yerel işleme</b></span><span class="pill"><i class="sdot" data-tone="accent"></i><b>Şifreli oturum</b></span><span class="pill"><b>Bulut yok</b></span></div>
+      </div>
+      <div class="lg-stage"><div class="iris"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="blades"></i><i class="lens"></i><i class="core"></i></div></div>
+    </section>
+
+    <section class="lg-panel">
+      <div class="lg-brand-m"><span class="brand"><img class="brand-mark" src="/static/pwa/icon-192.png" alt=""><span>Nöbet<b>çi</b></span></span><p>Yapay Zekâ Destekli Akıllı Güvenlik Sistemi.<br>Görüntüleriniz yalnızca sizin cihazınızda.</p></div>
+      <div class="lg-card surface-elev" id="card">
+        <div><h2 id="login-title">Oturum aç</h2><p class="lead">Yönetici hesabınızla devam edin.</p></div>
+
+        {% if setup_required %}
+        <div class="note" data-tone="warn" role="alert"><span>Henüz yönetici hesabı yok. Bilgisayarda proje klasöründe şu komutu çalıştırın:<br>
+          <code>.\.venv\Scripts\python.exe manage.py create-admin</code></span></div>
+        {% endif %}
+
+        <form id="login-form" class="form-stack" autocomplete="on" novalidate aria-labelledby="login-title">
+          <div class="pfield"><input class="pinp" id="username" name="username" type="text" placeholder=" " autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required><label class="plabel" for="username">Kullanıcı adı</label></div>
+          <div class="pfield has-trail"><input class="pinp" id="password" name="password" type="password" placeholder=" " autocomplete="current-password" required><label class="plabel" for="password">Parola</label>
+            <button class="ibtn ibtn-ghost ptrail" type="button" id="pw-toggle" aria-label="Parolayı göster" aria-pressed="false"></button></div>
+          <p class="form-msg" id="msg" role="alert" aria-live="assertive"></p>
+          <button class="btn btn-primary btn-lg btn-block" id="submit" type="submit" {% if setup_required %}disabled{% endif %}>Giriş yap</button>
+        </form>
+        <p class="lg-foot">Şifreli oturum · giriş denemeleri sınırlandırılır · parolanız tarayıcıda saklanmaz</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/js/login.js?v={{ v }}"></script>
+</body>
+</html>

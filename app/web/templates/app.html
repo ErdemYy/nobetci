@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nöbetçi</title>
+  <meta name="description" content="Nöbetçi — Yapay Zekâ Destekli Akıllı Güvenlik Sistemi">
+  <meta name="theme-color" content="#EDF1F8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nöbetçi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
+  <script src="/static/js/theme-init.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/pwa/favicon-32.png">
+  <link rel="apple-touch-icon" href="/static/pwa/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/css/tokens.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/glass.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/shell.css?v={{ v }}">
+</head>
+<body data-mode="desktop">
+  <div id="app">
+    <div class="boot" id="boot"><span class="brand"><img class="brand-mark" src="/static/pwa/icon-192.png" alt=""><span>Nöbet<b>çi</b></span></span></div>
+  </div>
+  <noscript><p>Nöbetçi arayüzü için JavaScript gereklidir.</p></noscript>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/js/main.js?v={{ v }}"></script>
+</body>
+</html>

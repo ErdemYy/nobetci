@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunum Modu · Nöbetçi</title>
+  <meta name="theme-color" content="#EDF1F8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <script src="/static/js/theme-init.js"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/pwa/favicon-32.png">
+  <link rel="apple-touch-icon" href="/static/pwa/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/css/tokens.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/glass.css?v={{ v }}">
+  <link rel="stylesheet" href="/static/css/present.css?v={{ v }}">
+</head>
+<body class="present-body" data-denied="{{ '1' if denied else '0' }}">
+  <div class="present-shell" id="present-root"
+       data-denied-title="{{ denied_title }}"
+       data-denied-message="{{ denied_message }}">
+    {% if denied %}
+    <main class="present-denied-wrap">
+      <div class="surface pad present-denied-card">
+        <div class="present-brand-center">
+          <span class="brand"><img class="brand-mark" src="/static/pwa/icon-192.png" alt=""><span>Nöbet<b>çi</b></span></span>
+        </div>
+        <h1 class="present-denied-title">{{ denied_title }}</h1>
+        <p class="muted present-denied-msg">{{ denied_message }}</p>
+        <p class="present-denied-note">Bu bağlantı yalnızca yönetici tarafından aktif edilen süreli Sunum Modu sırasında salt okunur erişim sağlar.</p>
+      </div>
+    </main>
+    {% else %}
+    <div class="boot" id="boot">
+      <span class="brand"><img class="brand-mark" src="/static/pwa/icon-192.png" alt=""><span>Nöbet<b>çi</b></span></span>
+    </div>
+    {% endif %}
+  </div>
+  <noscript><p>Nöbetçi Sunum Modu için JavaScript gereklidir.</p></noscript>
+  <script type="module" src="/static/js/present.js?v={{ v }}"></script>
+</body>
+</html>

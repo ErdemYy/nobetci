@@ -1,0 +1,9 @@
+# Phase 1A - dogrulanmis surumler (Python 3.12, Windows, CPU)
+ultralytics==8.4.215
+opencv-python==5.1.0.95
+numpy==2.5.5
+Flask==3.1.3
+python-dotenv==1.2.4
+pytest==9.2.0
+# torch/torchvision ultralytics ile birlikte gelir (torch 2.15.0 CPU)
+waitress==3.0.2  # Phase 1D: Windows uyumlu WSGI sunucusu

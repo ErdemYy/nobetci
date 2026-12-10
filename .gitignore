@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+models/
+
+# Yerel veri, veritabanlari, gizli anahtarlar ve tum test foto/videolari ASLA Git'e eklenmez
+data/*
+!data/recordings/
+data/recordings/*
+!data/recordings/.gitkeep
+
+*.pt
+*.onnx
+certs/
+*.pem
+*.key
+
+# Firmware gizli dosyalari ve derleme ciktilari
+firmware/esp32cam/secrets.h
+firmware/**/.pio/
+firmware/**/build/
+*.bin
+*.elf
+tools/
+.claude/
+docs/reports/

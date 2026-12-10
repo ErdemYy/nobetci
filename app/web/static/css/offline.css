@@ -1,0 +1,13 @@
+/* Çevrimdışı sayfası: bağımsız (service worker önbelleğine alınır) — Obsidian Glass paleti */
+@font-face { font-family: "Geist"; src: url("/static/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/static/fonts/geist-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+html, body { margin: 0; background: #EDF1F8; color: #0B1220; min-height: 100dvh; font: 15px/1.55 "Geist", system-ui, sans-serif; }
+body { display: grid; place-items: center; padding: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+main { max-width: 420px; text-align: center; display: grid; gap: 14px; justify-items: center; }
+img { border-radius: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+h1 { margin: 0; font-size: 24px; letter-spacing: -0.03em; }
+p { margin: 0; color: #566074; }
+ul { margin: 0; padding: 0; list-style: none; color: #566074; font-size: 14px; display: grid; gap: 4px; }
+.retry { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: linear-gradient(180deg, #3B72EA, #2457D6); color: #FFFFFF; font-weight: 600; text-decoration: none; margin-top: 6px; }
+
+@media (prefers-color-scheme: dark) { html, body { background: #080B10; color: #F5F7FB; } p, ul { color: #9BA5B4; } .retry { background: linear-gradient(180deg, #B3D1FF, #8CB9FF); color: #07101D; } }
