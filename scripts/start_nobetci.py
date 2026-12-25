@@ -34,11 +34,42 @@ if sec_p.is_file() and not os.environ.get("VG_ESP32_TOKEN"):
     if m:
         os.environ["VG_ESP32_TOKEN"] = m.group(1)
 
+from app.camera.base import CameraError  # noqa: E402
+from app.camera.esp32 import validate_local_url  # noqa: E402
+
 os.environ.setdefault("VG_CAMERA_SOURCE", "esp32")
-os.environ.setdefault("VG_ESP32_URL", "http://visionguard-3000.local:81/stream")
+_esp_url = (os.environ.get("VG_ESP32_URL") or "").strip()
+if not _esp_url:
+    os.environ["VG_ESP32_URL"] = "http://visionguard-3000.local:81/stream"
+else:
+    try:
+        validate_local_url(_esp_url)
+    except CameraError:
+        print(f"[Kamera] .env icindeki eski IP ({_esp_url}) bu agda gecerli degil -> mDNS (visionguard-3000.local) kullaniliyor.")
+        os.environ["VG_ESP32_URL"] = "http://visionguard-3000.local:81/stream"
+
 os.environ.setdefault("VG_PIR_ENABLED", "1")
 os.environ.setdefault("VG_BUZZER_HARDWARE_ENABLED", "1")
 os.environ.setdefault("VG_TELEGRAM_ENABLED", "1")
+
+
+def _detect_tailscale_host() -> str:
+    ts = shutil.which("tailscale")
+    if not ts:
+        return ""
+    try:
+        import json
+        out = subprocess.check_output([ts, "status", "--json"], text=True, timeout=3.0, stderr=subprocess.DEVNULL)
+        dns = str(((json.loads(out).get("Self") or {}).get("DNSName")) or "").strip().rstrip(".")
+        return dns
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+if not os.environ.get("VG_ALLOWED_HOSTS"):
+    _ts_host = _detect_tailscale_host()
+    if _ts_host:
+        os.environ["VG_ALLOWED_HOSTS"] = _ts_host
 
 if os.environ.get("VG_ALLOWED_HOSTS"):
     os.environ.setdefault("VG_BEHIND_PROXY", "1")
